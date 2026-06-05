@@ -1,0 +1,85 @@
+schema: '2.0'
+stages:
+  ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: data/raw/telco_customer_churn_data.csv
+      hash: md5
+      md5: 0f9de68e012bd3aed5fa7cdc9fc421af
+      size: 977501
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: e96a1cebe81e319606463065fc42274e
+      size: 431
+    outs:
+    - path: data/processed/data.csv
+      hash: md5
+      md5: 7f07de26b054de4c36eed95a1277fe21
+      size: 978285
+  preprocessing:
+    cmd: python src/preprocessing.py
+    deps:
+    - path: data/processed/data.csv
+      hash: md5
+      md5: 7f07de26b054de4c36eed95a1277fe21
+      size: 978285
+    - path: src/preprocessing.py
+      hash: md5
+      md5: 28d08f4235eebd4f96622423d841e1de
+      size: 1287
+    outs:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: b1537830fb4156ad06122f3eb5319142
+      size: 548663
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: a214868edef4e7413db555d0405ebebc
+      size: 2193550
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 0d63c27dd2c00d024181260dfce2174c
+      size: 4228
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: e4fa3c0104b0b85d3ba7a71879bcd54f
+      size: 16882
+  training:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: a214868edef4e7413db555d0405ebebc
+      size: 2193550
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: e4fa3c0104b0b85d3ba7a71879bcd54f
+      size: 16882
+    - path: src/train.py
+      hash: md5
+      md5: 12a75f22cafb006e05670f077311eb54
+      size: 957
+    outs:
+    - path: models/best_model.pkl
+      hash: md5
+      md5: a00a80f3bdb75b6c23adc5f573482e2f
+      size: 16392809
+  evaluation:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: b1537830fb4156ad06122f3eb5319142
+      size: 548663
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 0d63c27dd2c00d024181260dfce2174c
+      size: 4228
+    - path: models/best_model.pkl
+      hash: md5
+      md5: a00a80f3bdb75b6c23adc5f573482e2f
+      size: 16392809
+    - path: src/evaluate.py
+      hash: md5
+      md5: 27cd8cb093a006d34b2567b1bc84fcb4
+      size: 514

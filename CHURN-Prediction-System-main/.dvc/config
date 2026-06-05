@@ -1,0 +1,4 @@
+[core]
+    remote = origin
+['remote "origin"']
+    url = https://dagshub.com/vishwanuwan2002/churn-mlops-project.dvc
